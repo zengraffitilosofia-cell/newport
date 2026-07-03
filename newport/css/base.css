@@ -1,0 +1,130 @@
+/* base.css — Reset, variables globales y estilos base (tipografía, colores) */
+
+:root {
+  --bg-dark: #172806;
+  --accent-neon: #33FF66;
+  --text-green: #3E634F;
+  --line-light: #B3EFB2;
+  --gray-hover: #3C3C3C;
+  --font-sans: "General Sans", sans-serif;
+  --font-serif-italic: "Instrument Serif", serif;
+  --ease-hover: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-hover: 0.15s;
+  --duration-structural: 0.35s;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("../assets/fonts/GeneralSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("../assets/fonts/GeneralSans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../assets/fonts/InstrumentSerif-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  background-color: #ffffff;
+  color: var(--text-green);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* var(--bg-dark) queda reservado para superficies específicas:
+   panel del menú (menu-drawer) y overlay del formulario de contacto (contact-panel),
+   no como fondo global de la página. Ver .menu-panel y .contact-overlay en components.css. */
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* Utilidades de contenedor */
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.container--narrow {
+  max-width: 960px;
+}
+
+.container--fluid {
+  width: 100%;
+  padding-inline: 24px;
+}
+
+/* Placeholder de asset (imagen/modelo pendiente de subir) */
+.asset-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: #e0e0e0;
+  border: 2px dashed #999999;
+  color: #333333;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  padding: 16px;
+}

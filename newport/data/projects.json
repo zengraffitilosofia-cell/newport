@@ -1,0 +1,26 @@
+[
+  {
+    "id": "nfcmenu-2",
+    "title": "NFCMENU 2.0",
+    "category": "SaaS / Producto",
+    "image": "assets/img/work/work-1.jpg",
+    "url": "#",
+    "year": "2026"
+  },
+  {
+    "id": "kawasaki-3d",
+    "title": "Kawasaki 3D Showcase",
+    "category": "3D / Three.js",
+    "image": "assets/img/work/work-2.jpg",
+    "url": "#",
+    "year": "2026"
+  },
+  {
+    "id": "michu-da-rocha",
+    "title": "Michu da Rocha",
+    "category": "Web / Banda",
+    "image": "assets/img/work/work-3.jpg",
+    "url": "#",
+    "year": "2025"
+  }
+]

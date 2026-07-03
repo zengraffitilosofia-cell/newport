@@ -1,0 +1,181 @@
+<!-- index.html — Página de inicio del portfolio -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enrique Malvar Fernández — Diseño y desarrollo web</title>
+  <meta name="description" content="Diseñador y desarrollador web híbrido. Fundador de NFC Universe (Carta Interactiva) y desarrollador en Soka Webmasters: WordPress, Odoo y experiencias 3D a medida.">
+  <meta property="og:title" content="Enrique Malvar Fernández — Diseño y desarrollo web">
+  <meta property="og:description" content="Diseñador y desarrollador web híbrido. Fundador de NFC Universe (Carta Interactiva) y desarrollador en Soka Webmasters: WordPress, Odoo y experiencias 3D a medida.">
+  <meta property="og:image" content="assets/img/og-cover.jpg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <img class="site-header__logo" src="assets/img/icons/logo.svg" alt="Logo" width="120" height="40">
+
+
+    <button class="hamburger" type="button" aria-label="Abrir menú" aria-expanded="false">
+      <span class="hamburger__line"></span>
+      <span class="hamburger__line"></span>
+      <span class="hamburger__line"></span>
+    </button>
+
+    <a href="#" class="btn btn--cta site-header__cta" aria-expanded="false">Contact Us</a>
+  </header>
+
+  <nav class="menu-panel" id="menu-panel" aria-hidden="true">
+    <button class="menu-panel__close" type="button" aria-label="Cerrar menú">
+      <span class="menu-panel__close-line"></span>
+      <span class="menu-panel__close-line"></span>
+    </button>
+
+    <ul class="menu-panel__list">
+      <li class="menu-panel__item">
+        <a href="index.html" class="menu-panel__link">
+          <span class="menu-panel__number">01</span>
+          <span class="menu-panel__text">Home</span>
+          <span class="menu-panel__line"></span>
+        </a>
+      </li>
+      <li class="menu-panel__item">
+        <a href="work.html" class="menu-panel__link">
+          <span class="menu-panel__number">02</span>
+          <span class="menu-panel__text">Work</span>
+          <span class="menu-panel__line"></span>
+        </a>
+      </li>
+      <li class="menu-panel__item">
+        <a href="about.html" class="menu-panel__link">
+          <span class="menu-panel__number">03</span>
+          <span class="menu-panel__text">About</span>
+          <span class="menu-panel__line"></span>
+        </a>
+      </li>
+      <li class="menu-panel__item">
+        <a href="#" class="menu-panel__link">
+          <span class="menu-panel__number">04</span>
+          <span class="menu-panel__text">Contact</span>
+          <span class="menu-panel__line"></span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="contact-overlay" id="contact-overlay" aria-hidden="true">
+    <div class="contact-panel">
+      <button class="contact-panel__close" type="button" aria-label="Cerrar formulario de contacto">
+        <span class="contact-panel__close-line"></span>
+        <span class="contact-panel__close-line"></span>
+      </button>
+
+      <h2 class="contact-panel__title">Hablemos de tu proyecto</h2>
+
+      <form class="contact-panel__form" id="contact-form">
+        <label class="contact-panel__field">
+          <span class="contact-panel__label">Nombre completo</span>
+          <input class="contact-panel__input" type="text" name="name" required>
+        </label>
+
+        <label class="contact-panel__field">
+          <span class="contact-panel__label">Email</span>
+          <input class="contact-panel__input" type="email" name="email" required>
+        </label>
+
+        <label class="contact-panel__field">
+          <span class="contact-panel__label">Empresa / web (opcional)</span>
+          <input class="contact-panel__input" type="text" name="company">
+        </label>
+
+        <label class="contact-panel__field">
+          <span class="contact-panel__label">Cuéntame tu idea</span>
+          <textarea class="contact-panel__input contact-panel__textarea" name="message" rows="4" required></textarea>
+        </label>
+
+        <label class="contact-panel__field">
+          <span class="contact-panel__label">Cómo me conociste</span>
+          <select class="contact-panel__input" name="referral">
+            <option value="">Selecciona una opción</option>
+            <option value="instagram">Instagram</option>
+            <option value="linkedin">LinkedIn</option>
+            <option value="referido">Recomendación</option>
+            <option value="otro">Otro</option>
+          </select>
+        </label>
+
+        <button type="submit" class="btn btn--submit contact-panel__submit">Enviar</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="page" id="page">
+  <main>
+
+    <section class="hero">
+      <p class="hero__overline">Diseñador y desarrollador web híbrido</p>
+      <h1 class="hero__headline">
+        Diseño y código <em>sin plantillas</em> para marcas
+        que no siguen <em>fórmulas</em>.
+        De la idea al pixel,
+        y del pixel al código real.
+      </h1>
+      <a href="work.html" class="btn btn--outline hero__cta">Ver proyectos</a>
+
+      <!-- Canvas 3D: integrado en el flujo normal del hero (position: static), no como fondo absoluto.
+           Geometría actual = placeholder de comprobación técnica (ver js/hero-3d.js). -->
+      <div class="hero__canvas" id="hero-canvas"></div>
+    </section>
+
+    <section class="marquee">
+      <div class="marquee__track">
+        <img class="marquee__item" src="assets/img/clients-marquee/logo-1.svg" alt="Logo cliente 1" loading="lazy">
+        <img class="marquee__item" src="assets/img/clients-marquee/logo-2.svg" alt="Logo cliente 2" loading="lazy">
+        <img class="marquee__item" src="assets/img/clients-marquee/logo-3.svg" alt="Logo cliente 3" loading="lazy">
+        <img class="marquee__item" src="assets/img/clients-marquee/logo-4.svg" alt="Logo cliente 4" loading="lazy">
+        <img class="marquee__item" src="assets/img/clients-marquee/logo-5.svg" alt="Logo cliente 5" loading="lazy">
+        <img class="marquee__item" src="assets/img/clients-marquee/logo-6.svg" alt="Logo cliente 6" loading="lazy">
+      </div>
+    </section>
+
+    <section class="statement">
+      <p class="statement__text">
+        Sitios que se sienten hechos a mano,<br>
+        <em>no montados en serie.</em>
+      </p>
+      <a href="#" class="btn btn--outline statement__cta">Hablemos</a>
+    </section>
+
+  </main>
+  </div>
+
+  <!-- Spacer: reserva en el flujo del documento la altura real de .page
+       (que es position: fixed y por tanto no aporta altura al body),
+       para que exista scroll nativo con el que Lenis pueda sincronizarse. -->
+  <div class="page-scroll-spacer" id="page-scroll-spacer" aria-hidden="true"></div>
+
+  <!-- Three.js r128 (build global, sin módulos, acorde al stack sin bundler del proyecto) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- GLTFLoader: descomentar cuando exista un modelo definitivo en assets/models/hero-scene.glb -->
+  <!-- <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script> -->
+  <script src="js/hero-3d.js"></script>
+  <script src="js/menu-drawer.js"></script>
+  <script src="js/marquee.js"></script>
+  <script src="js/contact-panel.js"></script>
+
+  <!-- Lenis (virtual-scroll suave, ver js/lenis-setup.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="js/lenis-setup.js"></script>
+
+  <!-- GSAP + ScrollTrigger (reveal de texto por líneas, ver js/text-emphasis-split.js) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/text-emphasis-split.js"></script>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

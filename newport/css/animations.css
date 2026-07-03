@@ -1,0 +1,34 @@
+/* animations.css — Definiciones de animaciones y transiciones */
+
+/* Reveal de texto por líneas (ver js/text-emphasis-split.js).
+   Estas clases solo existen en el DOM cuando GSAP/ScrollTrigger cargaron
+   con éxito: si no, el texto original nunca se envuelve y permanece visible. */
+.reveal-line {
+  display: block;
+  overflow: hidden;
+}
+
+.reveal-line__inner {
+  display: block;
+  will-change: transform, opacity;
+}
+
+/* Marquee: loop infinito (ver js/marquee.js). El track se duplica por JS y
+   esta clase (añadida también por JS tras duplicar) es la única que anima;
+   sin JS, .marquee__track nunca la recibe y los items quedan estáticos. */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee__track--animated {
+  animation: marquee-scroll var(--marquee-duration, 20s) linear infinite;
+}
+
+.marquee__track--animated:hover {
+  animation-play-state: paused;
+}

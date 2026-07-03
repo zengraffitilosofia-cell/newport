@@ -1,0 +1,272 @@
+/* layout.css — Estructura y disposición de las secciones/páginas */
+
+/* Virtual-scroll (Lenis): .page se traslada vía transform en JS (js/lenis-setup.js),
+   por eso vive en position: fixed y no participa en la altura real del documento. */
+.page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  will-change: transform;
+}
+
+.page-scroll-spacer {
+  width: 100%;
+  pointer-events: none;
+}
+
+/* Fallback: si Lenis no carga (ver js/lenis-setup.js), html.no-js-scroll
+   devuelve .page al flujo normal del documento para que el scroll nativo
+   del navegador siga funcionando. La página nunca debe quedar bloqueada. */
+html.no-js-scroll .page {
+  position: static;
+  width: auto;
+  will-change: auto;
+}
+
+html.no-js-scroll .page-scroll-spacer {
+  display: none;
+}
+
+/* Header fijo */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+}
+
+.site-header__cta {
+  display: none;
+}
+
+/* Hamburguesa */
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+  transition: color var(--duration-hover) var(--ease-hover),
+    background-color var(--duration-hover) var(--ease-hover),
+    border-color var(--duration-hover) var(--ease-hover);
+}
+
+.hamburger__line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--text-green);
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 100px 20px 40px;
+  gap: 24px;
+}
+
+.hero__overline {
+  font-size: 18px;
+}
+
+.hero__headline {
+  font-family: var(--font-sans);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+@media (min-width: 480px) {
+  .hero__headline {
+    font-size: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero__headline {
+    font-size: 50px;
+  }
+}
+
+.hero__headline em {
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Canvas 3D del hero: integrado en el flujo normal (position: static), no como fondo absoluto */
+.hero__canvas {
+  position: static;
+  width: 100%;
+  height: 320px;
+}
+
+.hero__canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (min-width: 1024px) {
+  .hero__canvas {
+    height: 480px;
+  }
+}
+
+/* Por debajo de 480px, hero-3d.js no monta la escena WebGL (coste de
+   rendimiento innecesario en gama baja) y añade esta clase en su lugar. */
+.hero__canvas--static {
+  background-color: var(--bg-dark);
+}
+
+/* Marquee */
+.marquee {
+  padding: 60px 0 130px;
+  overflow: hidden;
+}
+
+.marquee__track {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: max-content;
+}
+
+.marquee__item {
+  flex: 0 0 auto;
+  width: 120px;
+  height: 60px;
+  object-fit: contain;
+}
+
+/* Statement */
+.statement {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 60px 20px;
+}
+
+.statement__text {
+  font-size: clamp(22px, 6vw, 32px);
+  line-height: 1.4;
+}
+
+.statement__text em {
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Breakpoint tablet/desktop */
+@media (min-width: 768px) {
+  .site-header {
+    padding: 24px 40px;
+  }
+
+  .site-header__cta {
+    display: inline-block;
+  }
+
+  .hero {
+    padding: 140px 40px 80px;
+  }
+
+  .statement {
+    padding-inline: 40px;
+  }
+}
+
+/* Marquee: breakpoint propio en 1024px (dato medido del sitio de referencia,
+   distinto del resto de secciones que cambian en 768px) */
+@media (min-width: 1024px) {
+  .marquee {
+    padding: 260px 0;
+  }
+}
+
+/* Work gallery (work.html) */
+.work-gallery {
+  padding: 100px 20px 40px;
+}
+
+#work-gallery-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 90vh;
+  background-color: var(--bg-dark);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.work-card__media {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 280px;
+}
+
+.work-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.work-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px 20px 32px;
+}
+
+.work-card__title {
+  font-family: var(--font-sans);
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--line-light);
+}
+
+.work-card__meta {
+  font-size: 14px;
+  color: var(--accent-neon);
+}
+
+.work-card__cta {
+  margin-top: 8px;
+}
+
+.work-gallery__error {
+  padding: 40px 20px;
+  color: var(--text-green);
+  font-size: 18px;
+}
+
+@media (min-width: 768px) {
+  .work-gallery {
+    padding: 140px 40px 80px;
+  }
+
+  .work-card__body {
+    padding: 32px 40px 40px;
+  }
+}
